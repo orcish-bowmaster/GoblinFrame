@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: GoblinFrame
+## Notes: WoW Forever graphics & FPS tuner: 5-tier presets with Raid mirroring, Target-FPS & single-setting A/B benchmarks, Adaptive Target-FPS, World/City/Dungeon/Raid/PvP & per-map switching, named profiles with diff preview, keep-or-revert timer, live drift tracker, and expanded FPS/frame-time pill. /gf
+## IconTexture: Interface\AddOns\GoblinFrame\Media\GoblinFrame
+## Version: 0.1.0
+## Author: orcish-bowmaster
+## Category: Graphics
+## SavedVariables: GoblinFrameDB
+## AddonCompartmentFunc: GoblinFrame_OnAddonCompartmentClick
+
+Data.lua
+Engine.lua
+Presets.lua
+Bench.lua
+UI.lua
