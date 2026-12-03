@@ -35,10 +35,10 @@
 <br>
 
 <p align="center">
-  <img src="docs/readme/goblinframe-live.png" width="100%" alt="GoblinFrame running live in Stormwind Trade District at 165 FPS, showing the 5-tier preset slider, 9 plain-English scenery sliders, and a completed 5-stage FPS Test comparing Current Live, Performance, Balanced, Max In-Game, and Ultra Natural">
+  <img src="docs/readme/goblinframe-live.png" width="688" alt="GoblinFrame /gf window running live on WoW Forever 1.60.1, showing the 5-tier preset slider, 9 plain-English scenery sliders, and a completed 5-stage FPS Test">
 </p>
 
-<p align="center"><sub>Captured live in Stormwind Trade District on WoW Forever 1.60.1 (1920 x 1200). The 5-stage FPS Test measured 281 Avg (200 P99-FPS) on Performance down to 166 Avg (111 P99-FPS) on Ultra Natural with 0 hitches, while the borderless FPS readout sits in the top-left corner.</sub></p>
+<p align="center"><sub>Captured live on WoW Forever 1.60.1 (1920 x 1200). The 5-stage FPS Test measured 281 Avg (200 P99-FPS) on Performance down to 166 Avg (111 P99-FPS) on Ultra Natural with 0 hitches.</sub></p>
 
 In GoblinFrame, every preset and slider change goes through a 3-stage transaction engine: master quality first, then panel controls, then raw CVars. Every write is read back immediately and checked again on the next frame. If the client overwrites a setting late, GoblinFrame retries once; if a write is rejected, it rolls back to the snapshot it took a moment earlier. Nothing is ever written during combat.
 
