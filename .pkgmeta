@@ -1,0 +1,13 @@
+package-as: GoblinFrame
+enable-nolib-creation: no
+license-output: LICENSE
+
+move-folders:
+  GoblinFrame/GoblinFrame: GoblinFrame
+
+ignore:
+  - .github
+  - .gitignore
+  - docs
+  - GoblinFrame.png
+  - README.md
