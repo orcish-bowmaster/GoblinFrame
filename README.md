@@ -35,7 +35,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/readme/goblinframe-live.png" width="688" alt="GoblinFrame /gf window running live on WoW Forever 1.60.1, showing the 5-tier preset slider, 9 plain-English scenery sliders, and a completed 5-stage FPS Test">
+  <img src="docs/readme/goblinframe-ui.png" width="680" alt="GoblinFrame /gf window running live on WoW Forever 1.60.1, showing the 5-tier preset slider, 9 plain-English scenery sliders, and a completed 5-stage FPS Test">
 </p>
 
 <p align="center"><sub>Captured live on WoW Forever 1.60.1 (1920 x 1200). The 5-stage FPS Test measured 281 Avg (200 P99-FPS) on Performance down to 166 Avg (111 P99-FPS) on Ultra Natural with 0 hitches.</sub></p>
