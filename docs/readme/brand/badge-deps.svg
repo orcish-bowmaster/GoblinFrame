@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="26" viewBox="0 0 188 26" role="img" aria-label="DEPS: Zero (Pure Lua)">
+  <title>DEPS: Zero (Pure Lua)</title>
+  <clipPath id="r"><rect width="188" height="26" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="56" height="26" fill="#181511"/>
+    <rect x="56" width="132" height="26" fill="#3A944D"/>
+  </g>
+  <rect x="0.5" y="0.5" width="187" height="25" rx="2.5" fill="none" stroke="#5C4928"/>
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <text x="28.0" y="17" fill="#C9BEA8" letter-spacing="0.4">DEPS</text>
+    <text x="122.0" y="17" fill="#F4FFF6">Zero (Pure Lua)</text>
+  </g>
+</svg>

@@ -1,151 +1,156 @@
 <p align="center">
-  <img src="GoblinFrame.png" alt="GoblinFrame Logo" width="160" height="160" />
-</p>
-
-<h1 align="center">GoblinFrame</h1>
-
-<p align="center">
-  A graphics and FPS tuner for <strong>World of Warcraft Forever (1.60.1)</strong>.<br />
-  <em>Goblin engineering that squeezes extra frames and visuals out of Azeroth, with rollback so nothing blows up.</em>
+  <img src="docs/readme/brand/goblinframe-banner.png" width="100%" alt="GoblinFrame, verified graphics and FPS tuner for World of Warcraft Forever">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/WoW%20Forever-1.60.1%20(16001)-blue" alt="WoW Forever 1.60.1" />
-  <img src="https://img.shields.io/badge/Version-v0.1.0-brightgreen" alt="Version v0.1.0" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT License" />
-  <img src="https://img.shields.io/badge/Dependencies-None-lightgrey" alt="Zero Dependencies" />
+  <b>A graphics and FPS tuner for World of Warcraft Forever that proves every setting stuck, and rolls back if it did not.</b><br>
+  Push foliage, draw distance, fog and native sharpening past the default slider without washing out Azeroth.<br>
+  One click benchmarks five tiers in place and tells you which one actually stays smooth on your PC.<br>
+  Pure Lua, zero dependencies, and a protected first-run backup for clean uninstall.
 </p>
 
----
+<p align="center">
+  <img src="docs/readme/brand/badge-client.svg" alt="client: WoW Forever 1.60.1 (16001)">
+  <img src="docs/readme/brand/badge-version.svg" alt="version: v0.1.0">
+  <img src="docs/readme/brand/badge-deps.svg" alt="dependencies: zero (pure Lua)">
+  <br>
+  <img src="docs/readme/brand/badge-presets.svg" alt="presets: 5 tiers + Raid mirror">
+  <img src="docs/readme/brand/badge-safety.svg" alt="engine: 3-stage verify + rollback">
+  <img src="docs/readme/brand/badge-license.svg" alt="license: MIT">
+</p>
 
-## Why I Made This
+<p align="center">
+  <a href="https://github.com/orcish-bowmaster/GoblinFrame/releases/latest"><img src="docs/readme/brand/download.svg" alt="Download GoblinFrame v0.1.0"></a>
+</p>
 
-Blizzard's graphics menu hides a bunch of useful view-distance, grass, fog, and sharpening CVars. Tweaking them by hand with `/console` commands is annoying, and it's way too easy to forget what you changed or hurt your framerate in raids.
+<p align="center">
+  <a href="#live-in-stormwind">Live UI</a> ·
+  <a href="#presets-and-scenery">Presets</a> ·
+  <a href="#real-fps-benchmarks">Benchmarks</a> ·
+  <a href="#automation-and-profiles">Automation</a> ·
+  <a href="#safety-and-defaults">Safety</a> ·
+  <a href="#get-goblinframe">Get it</a>
+</p>
 
-**GoblinFrame** puts everything into one `/gf` window so you can:
-- Push grass, fog, LOD distance, and sharpening past the default slider without washing out zone atmosphere.
-- Run a 1-click **FPS Test** to see which preset actually stays smooth on your PC, then apply the winner.
-- Undo changes, preview what's about to change, or run `/gf uninstall` to restore your original settings.
+<br>
 
----
+<p align="center">
+  <img src="docs/readme/goblinframe-live.png" width="100%" alt="GoblinFrame running live in Stormwind Trade District at 165 FPS, showing the 5-tier preset slider, 9 plain-English scenery sliders, and a completed 5-stage FPS Test comparing Current Live, Performance, Balanced, Max In-Game, and Ultra Natural">
+</p>
 
-## Quick Start
+<p align="center"><sub>Captured live in Stormwind Trade District on WoW Forever 1.60.1 (1920 x 1200). The 5-stage FPS Test measured 281 Avg (200 P99-FPS) on Performance down to 166 Avg (111 P99-FPS) on Ultra Natural with 0 hitches, while the borderless FPS readout sits in the top-left corner.</sub></p>
 
-1. Grab **`GoblinFrame-v0.1.0.zip`** from the [Latest Release](https://github.com/orcish-bowmaster/GoblinFrame/releases/latest).
+In GoblinFrame, every preset and slider change goes through a 3-stage transaction engine: master quality first, then panel controls, then raw CVars. Every write is read back immediately and checked again on the next frame. If the client overwrites a setting late, GoblinFrame retries once; if a write is rejected, it rolls back to the snapshot it took a moment earlier. Nothing is ever written during combat.
+
+| | | |
+|---|---|---|
+| **5** built-in tiers from `My Settings` and `Performance` up to `Ultra Natural`, with automatic Raid/BG mirroring | **9** plain-English scenery sliders where right is always higher quality and left is higher FPS | **5-stage** 1-click FPS Test reporting Avg FPS, P99-FPS, hitches (>50 ms), and a Recommended pick |
+| **20-step** Undo and Redo history, explicit Preview Diff popups, and an opt-in 20s Keep-or-Revert bar | **5** context auto-switch rules (World, City, Dungeon, Raid, PvP) plus per-map pins and 5 named profiles | **0** external libraries, **0** combat taint, **0** network calls, and an immutable first-run backup |
+
+## Live in Stormwind
+
+Type **`/gf`** (or click **GoblinFrame** in the Addon Compartment or Blizzard Settings -> AddOns) to open the 3-tab window:
+
+- **1. Graphics:** The 5-tier preset slider, Mirror Raid toggle, Preview Diff button, 9 scenery sliders with FPS cost tags, and the Target-FPS Test results panel with a 1-click **Apply Recommended** button.
+- **2. Zones & Profiles:** Auto-switch rules for World, City, Dungeon, Raid, and PvP, current-map pinning, up to 5 named full profiles, `GF3:`/`GF2:` export and import, and the live `CVAR_UPDATE` drift log.
+- **3. Advanced & Adaptive:** Opt-in Adaptive Target-FPS, the Single-Setting A/B Cost Tester, curated static controls (Render Scale, Resample/FSR 1.0, Anti-Aliasing, Shadows, Particles, Foreground/Background FPS caps, VSync), a Changed CVars viewer, and the opt-in **Copy Report** button.
+
+## Presets and scenery
+
+Built-in tiers 2 through 5 drive Blizzard's native `graphicsQuality` cascade in Stage 1, query `GetGraphicsCVarValueForQualityLevel` dynamically when exposed by the client in Stage 2, and layer GoblinFrame's own safety and visual overrides in Stage 3:
+
+| Tier | What it sets |
+|---|---|
+| **1 - My Settings** | Your editable personal baseline (captured automatically on first run, updated when you click `Save My Settings`). |
+| **2 - Performance** | Native Quality Level 5, Projected Textures ON, Water Detail capped at 2. |
+| **3 - Balanced** | Native Quality Level 7, Projected Textures ON, Water Detail capped at 2. |
+| **4 - Max In-Game** | Native Quality Level 9, Projected Textures ON, Water Detail capped at 2, sharpening off. |
+| **5 - Ultra Natural** | Native Quality Level 9 plus extended grass (`128` density / `480 yd`), extended prop/terrain/building LODs, natural zone fog (`farclip 10000` / `horizonStart 4000`), and gentle native sharpening (`55%`). |
+
+When **Separate Raid and Battleground Settings** is enabled in WoW, built-in tiers 2 through 5 mirror the matching `RAID*` CVars automatically so your instance settings do not go stale. Ground-danger telegraphs (`projectedTextures = 1`) stay on in every built-in tier, and `waterDetail` is capped at `2` for WoW Forever renderer stability.
+
+## Real FPS benchmarks
+
+- **5-Stage Target-FPS Test (`/gf test`):** Samples your live setup alongside `Performance`, `Balanced`, `Max In-Game`, and `Ultra Natural` (~40 seconds total), then restores your exact pre-test settings. Turn on **Uncapped Test** (or run `/gf test uncapped`) to temporarily disable your FPS cap and VSync so presets do not falsely tie at the cap.
+- **Single-Setting A/B Cost Test (`/gf ab <setting>`):** Runs an 18-second Baseline -> Candidate -> Baseline sandwich for Shadows, View Distance, Grass, Particles, or 85% Render Scale. Flags results that fall inside run-to-run noise, and replaces the static `[Low]`/`[Med]`/`[High]` tags on Tab 1 with the real FPS delta measured on your PC.
+- **Borderless FPS Display (`/gf pill`):** Draggable outlined text in the top-left corner with no background box. Left-click toggles compact (`165 FPS`) and expanded (`FPS | P95 | P99 | hitches | latency | addon CPU`); right-click toggles `/gf`.
+
+## Automation and profiles
+
+- **Zone & Map Auto-Switch (opt-in):** Assign any built-in tier or named profile to **World**, **City**, **Dungeon**, **Raid**, and **PvP**, or pin a specific map (such as Stormwind City) to override its category.
+- **Adaptive Target-FPS (opt-in):** Watches framerate out of combat on a 2-second ticker with hysteresis. If FPS stays below target, it steps down the least noticeable settings one at a time (Grass -> Grass Range -> Props -> Shadows -> View Distance -> Render Scale 85%) up to your chosen floor, and restores them when headroom returns. Pauses automatically in combat and when WoW is unfocused.
+- **Named Profiles & Share Codes:** Save up to 5 full profiles and export them as `GF3:` (full profile) or `GF2:` (short scenery string). Imports run through a strict case-insensitive allowlist, clamp values to safe ranges, and show a **Preview Diff** before writing.
+
+## Safety and defaults
+
+Nothing aggressive is turned on behind your back:
+
+| Setting | Default | Behavior |
+|---|---|---|
+| **Remember on Login** | **ON** | Re-applies your last GoblinFrame preset or profile on login. |
+| **Mirror Raid CVars** | **ON** | Mirrors built-in tiers 2-5 to `RAID*` CVars when Separate Raid/BG Settings is enabled. |
+| **Protect Settings** | **OFF** (opt-in) | Watches `CVAR_UPDATE` for external drift and restores your active profile. Off by default so Blizzard's graphics menu works normally. |
+| **20s Keep-or-Revert** | **OFF** (opt-in) | Shows a 20-second confirmation bar after large preset or profile changes and reverts if not confirmed. |
+| **Adaptive Target-FPS** | **OFF** (opt-in) | Steps graphics down/up out of combat to hold your target FPS. |
+| **Zone Auto-Switch** | **OFF** (opt-in) | Switches presets or profiles automatically by zone or pinned map. |
+
+- **Immutable first-run backup:** Your original pre-addon settings are saved once on first use and kept separate from `Save My Settings`. Run **`/gf uninstall`**, wait for the chat confirmation, and you can safely disable or delete the addon.
+- **100% local:** WoW addons cannot connect to the internet. All data stays in `WTF/.../SavedVariables/GoblinFrame.lua`.
+- **Opt-in bug reports (`/gf report`):** Copies a structured technical summary (client build, resolution, graphics API, benchmark numbers, and recent engine errors, with no character names, realms, guilds, or custom profile names) that you can paste into a [GitHub Issue](https://github.com/orcish-bowmaster/GoblinFrame/issues).
+
+## Get GoblinFrame
+
+Built and tested for **World of Warcraft Forever `1.60.1` (`## Interface: 16001`)**.
+
+1. Download **`GoblinFrame-v0.1.0.zip`** from the [Latest Release](https://github.com/orcish-bowmaster/GoblinFrame/releases/latest).
 2. Extract the **`GoblinFrame`** folder into:
    ```text
    World of Warcraft\_forever_\Interface\AddOns\
    ```
-3. Launch WoW Forever and type **`/gf`** in chat (or open it from the Addon Compartment / Blizzard Settings → AddOns).
-4. Stand somewhere scenic, click **`FPS Test`**, wait ~40 seconds, and click **`Apply Recommended`**.
+3. Launch or restart WoW Forever and type **`/gf`** in chat.
 
----
-
-## Features
-
-### Visuals & Presets
-- **5-Tier Preset Slider:** `1 - My Settings`, `2 - Performance`, `3 - Balanced`, `4 - Max In-Game`, and `5 - Ultra Natural` (richer grass, gentle native sharpening, longer draw/LOD distances, and natural zone fog).
-- **9 Scenery Sliders:** Plain-English labels where right = better visuals and left = more FPS.
-- **Raid-Friendly Defaults:** Built-in tiers 2-5 mirror your **Raid/BG graphics** if *"Separate Raid and Battleground Settings"* is enabled, keep **Projected Textures ON** so floor mechanics stay visible, and cap **Water Detail at 2** for Forever stability.
-
-### FPS Testing & Automation
-- **5-Stage Target-FPS Test:** Benchmarks your current live setup alongside `Performance`, `Balanced`, `Max In-Game`, and `Ultra Natural`. Reports Average FPS, P99-FPS, stutter count (>50 ms), and has an **Uncapped Test** option to check headroom above your FPS cap.
-- **Single-Setting A/B Test:** Tests Shadows, View Distance, Grass, Particles, or 85% Render Scale in an 18-second A/B/A run to see what each setting actually costs on your PC. Slider badges update with your measured FPS numbers.
-- **Adaptive Target-FPS (opt-in):** Steps down the least noticeable settings out of combat if FPS drops below target, and brings them back up when headroom returns. Pauses during combat and when the game is unfocused.
-- **Zone & Map Auto-Switch (opt-in):** Set different presets or custom profiles for **World**, **City**, **Dungeon**, **Raid**, and **PvP**, or pin a specific map (like Stormwind) to its own setup.
-- **Borderless FPS Display:** Clean outlined FPS readout in the top-left corner (draggable, no background box). Left-click toggles compact (`165 FPS`) and expanded (`FPS | P95 | P99 | hitches | latency | addon CPU`); right-click opens `/gf`.
-
-### Safety & Recovery
-- **Verified Writes & Rollback:** Changes apply in order (master, then panel, then raw CVars), read back on the next frame, retry once if the client overwrites them, and roll back if something fails. Never writes CVars in combat.
-- **Protected First-Run Backup:** Your pre-addon settings are saved once on first use and kept separate from `Save My Settings`. Running `/gf uninstall` restores that original snapshot.
-- **20-Step Undo & Redo**, **Preview Diff** (lists explicit CVar writes before applying), and an optional **20-Second Keep-or-Revert** timer.
-- **Named Profiles & Share Strings:** Save up to 5 full profiles and share them via `GF3:` (full) or `GF2:` (short) strings with a diff preview on import.
-
----
-
-## Default Settings & Privacy
-
-Nothing aggressive is turned on behind your back:
-
-| Setting | Default | What It Does |
-|---|---|---|
-| **Remember on Login** | **ON** | Re-applies your last GoblinFrame preset/profile on login. |
-| **Mirror Raid CVars** | **ON** | Mirrors built-in tiers 2-5 to `RAID*` CVars when Separate Raid/BG Settings is enabled. |
-| **Protect Settings** | **OFF** *(opt-in)* | Watches for external CVar drift (`CVAR_UPDATE`) and restores your active profile. Off by default so Blizzard's graphics menu works normally. |
-| **20s Keep-or-Revert** | **OFF** *(opt-in)* | Shows a 20-second confirmation bar after big preset/profile changes and reverts if you don't click Keep. |
-| **Adaptive Target-FPS** | **OFF** *(opt-in)* | Automatically steps settings down/up out of combat to hold your target FPS. |
-| **Zone Auto-Switch** | **OFF** *(opt-in)* | Switches presets/profiles when entering World, City, Dungeon, Raid, PvP, or pinned maps. |
-
-- **100% local:** WoW addons cannot connect to the internet. Everything stays in `WTF/.../SavedVariables/GoblinFrame.lua` (your baselines, profiles, undo history, and recent benchmark logs).
-- **Opt-in `/gf report`:** Generates a copyable technical summary (client build, resolution, API, benchmark numbers, and recent error codes, with no character names, realms, guilds, or custom profile names) if you want to paste it into a GitHub Issue.
-
----
-
-## Slash Commands
+<details>
+<summary><strong>Slash command reference</strong></summary>
 
 | Command | Action |
 |---|---|
 | `/gf` or `/goblinframe` | Toggle the GoblinFrame window |
-| `/gf test [uncapped]` | Run the 5-stage Target-FPS benchmark (add `uncapped` to lift FPS cap/VSync during the run) |
+| `/gf test [uncapped]` | Run the 5-stage Target-FPS benchmark (`uncapped` lifts FPS cap/VSync during sampling) |
 | `/gf ab <setting>` | Run an A/B cost test (`shadows`, `viewdist`, `grassdensity`, `particles`, `renderscale`) |
-| `/gf stop` | Stop a running FPS test, A/B test, or manual benchmark and restore previous settings |
+| `/gf stop` | Stop any running test or benchmark and restore previous settings |
 | `/gf cancel` | Cancel a combat-queued user action |
 | `/gf undo` / `/gf redo` | Undo or redo the last graphics change (20-step history) |
 | `/gf save` / `/gf restore` | Save current settings to `1 - My Settings`, or restore `1 - My Settings` |
-| `/gf export [short]` | Open copyable `GF3:` full export (or `GF2:` short fine-tune export) |
-| `/gf import <GF2:...>` | Preview diff and import a short `GF2:` string (for full `GF3:` strings, use the **Import...** button on Tab 2 since WoW chat caps at 255 characters) |
+| `/gf export [short]` | Open copyable `GF3:` full export (or `GF2:` short scenery export) |
+| `/gf import <GF2:...>` | Preview diff and import a short `GF2:` string (use Tab 2's **Import...** button for full `GF3:` strings, since WoW chat caps at 255 characters) |
 | `/gf pill` | Toggle the top-left FPS display |
 | `/gf report` | Open the copyable anonymized diagnostics report |
-| `/gf bench [label]` | Start/stop a manual 30-second frame-time log (saved to SavedVariables) |
+| `/gf bench [label]` | Start/stop a manual 30-second frame-time log |
 | `/gf logdiag` | Save a full diagnostics CVar snapshot to SavedVariables |
-| `/gf uninstall` | Restore your original pre-addon snapshot and disable auto-apply (wait for the chat confirmation before deleting the folder) |
-
----
-
-## FAQ & Bug Reports
-
-- **Will this permanently mess up my settings?**
-  No. Run `/gf uninstall` in-game, wait for the chat confirmation, and you can safely remove the addon.
-- **Which WoW version is this for?**
-  Built and tested on **World of Warcraft Forever `1.60.1` (`## Interface: 16001`)**.
-- **Found a bug?**
-  Type **`/gf report`** in-game, copy the output, and open a [GitHub Issue](https://github.com/orcish-bowmaster/GoblinFrame/issues).
-
----
-
-<details>
-<summary><strong>For Contributors: Architecture &amp; Code Notes</strong></summary>
-
-GoblinFrame has **zero external dependencies** and is split into 5 files:
-
-| File | What It Handles |
-|---|---|
-| `Data.lua` | Ordered CVar schema, `DO_NOT_WRITE` blocklist, and `ALL_BASELINE_CVARS`. |
-| `Engine.lua` | `Engine.STATE` machine (`IDLE`/`APPLYING`/`VERIFYING`/`ROLLING_BACK`), FIFO `criticalQueue` vs. cancellable `userPending`, 3-stage apply/verify/rollback, `applyGen` invalidation, Undo/Redo, Named Profiles, case-insensitive `GF3:` allowlist parser, Keep-or-Revert, and `CVAR_UPDATE` drift tracking. |
-| `Presets.lua` | 5 built-in tiers using native `graphicsQuality` cascading, dynamic `GetGraphicsCVarValueForQualityLevel` queries, and Raid mirroring. |
-| `Bench.lua` | `Bench.PHASE` and `Bench.ADAPTIVE_STATE` machines for Target-FPS bench, A/B/A cost testing, dense-stack Adaptive Target-FPS, and Zone/Map switching. |
-| `UI.lua` | 3-tab window, Diff/Report/Export popups, preallocated 120-frame ring-buffer FPS display, and Blizzard Settings launcher. |
-
-### Guidelines for PRs
-1. **No `pairs()`** in core logic: always iterate deterministic ordered arrays (`ipairs` or numeric `for`).
-2. **Never write `DO_NOT_WRITE` or restart-required CVars** (`gxApi`, `physicsLevel`, `shadowRt`, etc.).
-3. **Never write CVars during combat:** defer via `Engine.criticalQueue` or `Engine.userPending`.
-4. **No combat taint:** use `hooksecurefunc` only, never replace Blizzard globals.
+| `/gf uninstall` | Restore your original pre-addon snapshot and disable auto-apply |
 
 </details>
 
----
+<details>
+<summary><strong>How the code is organised (for contributors)</strong></summary>
 
-## Changelog
+GoblinFrame has zero external dependencies and is split into 5 files under `GoblinFrame/`:
 
-### `v0.1.0`
-- Initial release for WoW Forever `1.60.1` (`16001`).
-- 5-tier preset slider with native quality cascading, Raid CVar mirroring, and Forever stability caps.
-- 3-stage verified apply engine with next-frame readback, single retry, automatic rollback, 20-step Undo/Redo, and first-run backup.
-- 5-stage Target-FPS benchmark (with Uncapped mode and Apply Recommended) plus Single-Setting A/B cost tester.
-- Opt-in Adaptive Target-FPS, World/City/Dungeon/Raid/PvP and per-map switching, up to 5 Named Full Profiles, `GF3:`/`GF2:` sharing with Preview Diff, borderless top-left FPS display, and `/gf report`.
+| File | Responsibility |
+|---|---|
+| `Data.lua` | Ordered CVar schema, `DO_NOT_WRITE` blocklist, and `ALL_BASELINE_CVARS`. |
+| `Engine.lua` | Explicit `Engine.STATE` machine (`IDLE`/`APPLYING`/`VERIFYING`/`ROLLING_BACK`), FIFO `criticalQueue` vs. cancellable `userPending`, 3-stage apply/verify/rollback, `applyGen` invalidation, Undo/Redo, Named Profiles, case-insensitive `GF3:` allowlist parser, Keep-or-Revert, and `CVAR_UPDATE` drift attribution. |
+| `Presets.lua` | 5 built-in tiers using native `graphicsQuality` cascading, dynamic `GetGraphicsCVarValueForQualityLevel` queries, and Raid mirroring. |
+| `Bench.lua` | Explicit `Bench.PHASE` and `Bench.ADAPTIVE_STATE` machines for Target-FPS bench, A/B/A cost testing, dense-stack Adaptive Target-FPS, and Zone/Map switching. |
+| `UI.lua` | 3-tab window, auto-sizing buttons, Diff/Report/Export popups, preallocated 120-frame ring-buffer FPS display, and Blizzard Settings launcher. |
 
----
+**Invariants to preserve in PRs:**
+1. Zero `pairs()` in core logic: always iterate deterministic ordered arrays (`ipairs` or numeric `for`).
+2. Never write `DO_NOT_WRITE` or restart-required CVars (`gxApi`, `physicsLevel`, `shadowRt`, etc.).
+3. Never write CVars during combat: defer via `Engine.criticalQueue` or `Engine.userPending`.
+4. Zero combat taint: use `hooksecurefunc` only, never replace Blizzard globals.
+
+</details>
 
 ## License
 
