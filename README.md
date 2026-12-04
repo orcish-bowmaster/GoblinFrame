@@ -98,6 +98,20 @@ Nothing aggressive is turned on behind your back:
 - **100% local:** WoW addons cannot connect to the internet. All data stays in `WTF/.../SavedVariables/GoblinFrame.lua`.
 - **Opt-in bug reports (`/gf report`):** Copies a structured technical summary (client build, resolution, graphics API, benchmark numbers, and recent engine errors, with no character names, realms, guilds, or custom profile names) that you can paste into a [GitHub Issue](https://github.com/orcish-bowmaster/GoblinFrame/issues).
 
+## The GoblinWorks family
+
+GoblinFrame is part of **GoblinWorks**, a suite of lightweight, zero-dependency addons built specifically for **WoW Forever (`1.60.1`)**:
+
+<p align="center">
+  <img src="docs/readme/brand/goblinworks-family.png" width="100%" alt="The GoblinWorks addon family for World of Warcraft Forever">
+</p>
+
+- [**GoblinFrame**](https://github.com/orcish-bowmaster/GoblinFrame) (`/gf`) - Graphics & FPS tuner with 5 tiers, 1-click FPS benchmarks, and safe rollback.
+- [**GoblinStacks**](https://github.com/orcish-bowmaster/GoblinStacks) (`/gstacks`) - Consumable checklists, bags/bank tooltips, 1-click vendor restock, and native AH sync.
+- [**GoblinExpress**](https://github.com/orcish-bowmaster/GoblinExpress) (`/gexpress`) - Smart mailbox Open All, Gold Only looting, alt routing, and COD protection.
+- [**GoblinIntel**](https://github.com/orcish-bowmaster/GoblinIntel) (`/gintel`) - Live open-world combat bar, spell icon sequence, idle vs move gaps, and XP grind timer.
+- [**GoblinProbe**](https://github.com/orcish-bowmaster/GoblinProbe) (`/gprobe`) - Per-addon CPU/hitch profiler, memory leak tracker, and anonymized Lua error reports.
+
 ## Get GoblinFrame
 
 Built and tested for **World of Warcraft Forever `1.60.1` (`## Interface: 16001`)**.
