@@ -6,6 +6,7 @@
 ## Author: orcish-bowmaster
 ## Category: Graphics
 ## SavedVariables: GoblinFrameDB
+## X-Curse-Project-ID: 1849235
 ## AddonCompartmentFunc: GoblinFrame_OnAddonCompartmentClick
 
 Data.lua
